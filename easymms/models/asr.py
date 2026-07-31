@@ -68,7 +68,7 @@ class ASRModel:
         set_log_level(log_level)
         self.cfg = constants.CFG.copy()
         self.model = Path(model)
-        self.cfg['common_eval']['path'] = str(self.model.resolve())
+        self.cfg['common_eval']['path'] = self.model.resolve().as_posix()
 
         self.tmp_dir = tempfile.TemporaryDirectory()
         self.tmp_dir_path = Path(self.tmp_dir.name)
@@ -172,7 +172,7 @@ class ASRModel:
         self._setup_tmp_dir(processed_files)
         # edit cfg
         if cfg is None:
-            self.cfg['task']['data'] = self.cfg['decoding']['results_path'] = str(self.tmp_dir_path.resolve())
+            self.cfg['task']['data'] = self.cfg['decoding']['results_path'] = self.tmp_dir_path.resolve().as_posix()
             self.cfg['dataset']['gen_subset'] = f'{lang}:dev'
             if device is None:
                 if torch.cuda.is_available():
